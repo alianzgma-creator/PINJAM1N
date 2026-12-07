@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Pengembalian - PinjamIn Admin</title>
+
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .page-heading {
+            margin: 22px 0;
+        }
+
+        .page-heading h2 {
+            margin: 6px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            color: #1E293B;
+        }
+
+        .return-summary {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: white;
+            padding: 22px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+        }
+
+        .return-summary p {
+            margin: 0;
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        .return-summary h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            margin: 8px 0 0;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            margin-bottom: 14px;
+            color: #1E293B;
+        }
+
+        .return-card {
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 16px;
+            padding: 17px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+        }
+
+        .return-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .return-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .return-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            margin: 2px 0 5px;
+            color: #1E293B;
+        }
+
+        .return-card .muted {
+            color: #64748B;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .return-status {
+            display: inline-block;
+            background: #FEF3C7;
+            color: #B45309;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .return-info {
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 13px;
+            margin: 14px 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 12px;
+            border-bottom: 1px solid #E9EEF5;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span:first-child {
+            color: #64748B;
+        }
+
+        .info-row strong {
+            color: #334155;
+            text-align: right;
+            font-weight: 600;
+            max-width: 60%;
+            overflow-wrap: anywhere;
+        }
+
+        .condition-note {
+            background: #EFF6FF;
+            color: #1E40AF;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #CBD5E1;
+            border-radius: 16px;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            margin-bottom: 7px;
+            color: #334155;
+        }
+
+        .empty-state p {
+            color: #64748B;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .btn-check {
+            display: block;
+            width: 100%;
+            background: #2563EB;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 11px;
+            padding: 13px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .btn-check:active {
+            transform: scale(.98);
+        }
+
+        .message {
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 12px;
+            padding: 18px;
+            color: #64748B;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <div class="logo">PinjamIn Admin</div>
+        <a href="profile.html" style="text-decoration:none;font-size:23px;">👤</a>
+    </header>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p class="subtitle">MANAJEMEN BARANG</p>
+            <h2>Pemeriksaan Pengembalian</h2>
+            <p class="subtitle">
+                Periksa kondisi barang yang diajukan untuk dikembalikan oleh mahasiswa.
+            </p>
+        </div>
+
+        <div class="return-summary">
+            <p>Pengembalian Menunggu Pemeriksaan</p>
+            <h2 id="returnCount">0</h2>
+        </div>
+
+        <h3 class="section-title">Daftar Pengembalian</h3>
+
+        <div id="returnList">
+            <div class="message">Memuat data pengembalian...</div>
+        </div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Dashboard
+        </a>
+
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+
+        <a href="requests.html" class="nav-item">
+            <span class="nav-icon">📋</span>Permintaan
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../static/js/supabase-config.js"></script>
+<script src="../../static/js/app.js"></script>
+
+<script>
+const returnList = document.getElementById("returnList");
+const returnCount = document.getElementById("returnCount");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function formatDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) {
+        return value;
+    }
+
+    return date.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function showMessage(message) {
+    returnList.innerHTML = `
+        <div class="message">${escapeHTML(message)}</div>
+    `;
+}
+
+async function loadReturns() {
+    try {
+        const user = await getCurrentUser();
+
+        if (!user || user.role !== "admin") {
+            window.location.href = "../login.html";
+            return;
+        }
+
+        const { data: returnRows, error } =
+            await window.supabaseClient
+                .from("returns")
+                .select("*")
+                .eq("status", "Menunggu");
+
+        if (error) {
+            throw error;
+        }
+
+        const allBookings = await getAllBookings();
+        const equipmentList = await getEquipmentList();
+
+        const bookings = allBookings || [];
+        const equipment = equipmentList || [];
+
+        const bookingMap = new Map(
+            bookings.map(booking => [String(booking.id), booking])
+        );
+
+        const equipmentMap = new Map(
+            equipment.map(item => [String(item.id), item])
+        );
+
+        const returns = returnRows || [];
+
+        returnCount.textContent = returns.length;
+
+        if (returns.length === 0) {
+            returnList.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h3>Belum Ada Pengembalian</h3>
+                    <p>
+                        Belum ada pengajuan pengembalian yang menunggu pemeriksaan admin.
+                        Pengajuan mahasiswa akan muncul di halaman ini.
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        returns.sort((a, b) => {
+            return new Date(b.created_at || b.return_date || 0)
+                - new Date(a.created_at || a.return_date || 0);
+        });
+
+        returnList.innerHTML = returns.map(request => {
+            const booking = bookingMap.get(String(request.booking_id));
+
+            if (!booking) {
+                return "";
+            }
+
+            const item = equipmentMap.get(
+                String(booking.equipment_id)
+            );
+
+            const itemName =
+                booking.equipment_name ||
+                (item && item.name) ||
+                "Peralatan";
+
+            const itemIcon =
+                item && item.icon
+                    ? item.icon
+                    : "📦";
+
+            const studentName =
+                booking.user_name || "Mahasiswa";
+
+            const studentEmail =
+                booking.user_email || "-";
+
+            return `
+                <div class="return-card">
+
+                    <div class="return-card-header">
+                        <div class="return-icon">
+                            ${escapeHTML(itemIcon)}
+                        </div>
+
+                        <div style="flex:1;min-width:0;">
+                            <h3>${escapeHTML(itemName)}</h3>
+
+                            <p class="muted">
+                                ID Peminjaman: ${escapeHTML(booking.id)}
+                            </p>
+
+                            <span class="return-status">
+                                Menunggu Pemeriksaan
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="return-info">
+
+                        <div class="info-row">
+                            <span>Nama Mahasiswa</span>
+                            <strong>${escapeHTML(studentName)}</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Email</span>
+                            <strong>${escapeHTML(studentEmail)}</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Tanggal Pinjam</span>
+                            <strong>${escapeHTML(formatDate(booking.borrowing_date))}</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Tanggal Pengembalian</span>
+                            <strong>${escapeHTML(formatDate(request.return_date))}</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Kondisi Menurut Mahasiswa</span>
+                            <strong>${escapeHTML(request.condition || "-")}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="condition-note">
+                        <strong>Catatan Mahasiswa:</strong><br>
+                        ${escapeHTML(request.notes || "Tidak ada catatan dari mahasiswa.")}
+                    </div>
+
+                    <a
+                        href="condition.html?id=${encodeURIComponent(booking.id)}"
+                        class="btn-check"
+                    >
+                        Periksa Kondisi Barang →
+                    </a>
+
+                </div>
+            `;
+        }).join("");
+
+        if (!returnList.innerHTML.trim()) {
+            showMessage("Data peminjaman untuk pengajuan ini tidak ditemukan.");
+        }
+
+    } catch (error) {
+        console.error("Gagal memuat pengembalian:", error);
+
+        showMessage(
+            "Gagal memuat data pengembalian. Periksa koneksi Supabase dan kebijakan akses tabel."
+        );
+    }
+}
+
+loadReturns();
+</script>
+
+</body>
+</html>
